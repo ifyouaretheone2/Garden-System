@@ -212,8 +212,8 @@ async function createTask() {
 
 async function updateTask() {
   const payload = { ...taskForm }
-  if (!payload.plotId) delete payload.plotId
-  if (!payload.cropId) delete payload.cropId
+  payload.plotId = payload.plotId === '' ? null : payload.plotId
+  payload.cropId = payload.cropId === '' ? null : payload.cropId
   await api(`/api/tasks/${editingItem.value.id}`, { method: 'PATCH', body: JSON.stringify(payload) })
   await refreshAll()
   cancelEdit()
