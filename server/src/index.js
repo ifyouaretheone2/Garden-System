@@ -209,6 +209,22 @@ app.post("/api/harvests", async (req, res) => {
   res.status(201).json(item);
 });
 
+app.put("/api/harvests/:id", async (req, res) => {
+  const parsed = HarvestSchema.safeParse(req.body);
+  if (!parsed.success) return badRequest(res, "Invalid harvest", parsed.error.flatten());
+
+  const db = await readDb();
+  if (!db.crops.some((c) => c.id === parsed.data.cropId)) return badRequest(res, "cropId not exists");
+
+  const idx = db.harvests.findIndex((h) => h.id === req.params.id);
+  if (idx === -1) return notFound(res, "Harvest not found");
+
+  const updated = { ...db.harvests[idx], ...parsed.data, updatedAt: new Date().toISOString() };
+  db.harvests[idx] = updated;
+  await writeDb(db);
+  res.json(updated);
+});
+
 app.delete("/api/harvests/:id", async (req, res) => {
   const db = await readDb();
   const id = req.params.id;

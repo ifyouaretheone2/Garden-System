@@ -1,5 +1,14 @@
 {
-  "plots": [],
+  "plots": [
+    {
+      "id": "8-UkXM2KlWgqKJKhalOCY",
+      "name": "东边1号（已编辑）",
+      "areaM2": 10,
+      "location": "",
+      "createdAt": "2026-04-24T13:12:02.723Z",
+      "updatedAt": "2026-04-24T13:12:53.793Z"
+    }
+  ],
   "crops": [],
   "tasks": [],
   "harvests": []
