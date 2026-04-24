@@ -17,8 +17,8 @@ const CropSchema = z.object({
 const TaskSchema = z.object({
   title: z.string().trim().min(1).max(60),
   dueDate: z.string().trim().min(1),
-  plotId: z.string().trim().min(1).optional(),
-  cropId: z.string().trim().min(1).optional(),
+  plotId: z.string().trim().min(1).nullable().optional(),
+  cropId: z.string().trim().min(1).nullable().optional(),
   done: z.coerce.boolean().optional().default(false),
 });
 
