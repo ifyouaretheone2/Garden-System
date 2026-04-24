@@ -1,0 +1,12 @@
+{
+  "name": "garden-mini",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "install:all": "npm --prefix server install; npm --prefix web install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:web": "npm --prefix web run dev",
+    "start:server": "npm --prefix server run start"
+  }
+}
+
